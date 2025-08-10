@@ -1,0 +1,91 @@
+MVP Design Proposal: Bilingual CV Matcher Web App
+--------------------------------------------------
+
+**Tech Stack Recommendation**
+- Frontend: React (with i18n for bilingual support)
+- Backend: Node.js + Express or Python (Flask/FastAPI)
+- Storage: Local file system or SQLite
+- AI/NLP: OpenAI API (or Hugging Face transformers for local processing)
+- Language detection: `langdetect` (Python) or `franc` (Node.js)
+- ATS Rewrite: Prompt engineering for OpenAI or local LLM
+
+---
+
+**Minimal UI Flow**
+1. **Home Page**
+    - Language toggle (EN/AR)
+    - Upload CV (PDF/DOC/DOCX/TXT)
+    - Upload Job Requirements (PDF/DOC/DOCX/TXT or text area)
+    - [Submit] button
+
+2. **Results Page**
+    - Match Likelihood Score (%)
+    - Skills Recommendation (list)
+    - ATS-Rewritten CV (download or display)
+
+---
+
+**Backend Core Functions (Pseudocode)**
+1. **Language Detection**
+    - Detect CV and job requirement language
+    - Route to appropriate processing pipeline (EN/AR)
+
+2. **Match Likelihood**
+    - Extract skills/experiences from CV and job text
+    - Compare overlap, calculate match percentage
+
+3. **Skills Recommendation**
+    - Identify missing or weak skills vs job requirements
+
+4. **ATS Rewrite**
+    - Rewrite CV content to be ATS-optimized via AI prompt
+
+---
+
+**Sample File Structure**
+- `/frontend` (React app)
+- `/backend`
+    - `app.py` or `server.js`
+    - `/uploads`
+    - `/data`
+- `/models` (for local ML if needed)
+
+---
+
+**Example Prompts for AI Functions**
+1. **Match Likelihood**
+    - "Analyze this CV and these job requirements. What percentage of the job requirements are met?"
+
+2. **Skills Recommendation**
+    - "Based on the differences, list specific skills or experiences missing from the CV that would improve the match."
+
+3. **ATS Rewrite**
+    - "Rewrite this CV to be concise, professional, and optimized for passing an Applicant Tracking System (ATS). Preserve meaning and all relevant details."
+
+---
+
+**Internationalization**
+- Use i18n for UI labels
+- AI prompt: Specify language in prompt (e.g. "Respond in Arabic" if detected)
+
+---
+
+**Sample Minimal UI Wireframe Sketch**
+- [Language Toggle: EN | AR]
+- [Upload CV] [Upload Job Description]
+- [Submit]
+- Results:
+    - Match Score: 78%
+    - Missing skills: [List]
+    - ATS CV: [Download or Copy]
+
+---
+
+**Next Steps**
+Would you like:
+- Frontend starter code (React)
+- Backend API endpoints (Python or Node.js)
+- AI integration example (OpenAI prompt + langdetect)
+- UI translation JSON samples (EN/AR)
+
+Let me know which part you'd like to see first!
